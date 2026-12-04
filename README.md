@@ -26,8 +26,8 @@ Veb va mobil dasturlashda ijodiy, puxta yechimlar yaratishni yaxshi ko'raman. **
 ### <img src="https://img.shields.io/badge/02-21f1a8?style=flat-square" height="22" align="center" /> &nbsp;Texnologiyalar
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=ts,js,nextjs,react,tailwind,nodejs,prisma,postgres,flutter,dart,figma,git,docker,vercel,linux&theme=dark&perline=15" />
-  <img src="https://skillicons.dev/icons?i=ts,js,nextjs,react,tailwind,nodejs,prisma,postgres,flutter,dart,figma,git,docker,vercel,linux&theme=light&perline=15" alt="Texnologiyalar" />
+  <source media="(prefers-color-scheme: dark)" srcset="assets/skills-dark.svg" />
+  <img src="assets/skills-light.svg" alt="Texnologiyalar" />
 </picture>
 
 ### <img src="https://img.shields.io/badge/03-21f1a8?style=flat-square" height="22" align="center" /> &nbsp;Men qilgan ishlar
