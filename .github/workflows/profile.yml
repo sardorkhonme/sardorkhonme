@@ -2,7 +2,7 @@ name: Profilni yangilash
 
 on:
   schedule:
-    - cron: "0 */12 * * *"
+    - cron: "0 */6 * * *"
   workflow_dispatch:
 
 permissions:
@@ -14,6 +14,14 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Kutubxonalar
+        run: pip install pillow fonttools brotli
+      - name: sardorkhon.me ma'lumotlaridan profil
+        continue-on-error: true
+        run: python3 scripts/brand.py
       - name: Statistika kartochkalari
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -22,8 +30,8 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/stats-light.svg assets/stats-dark.svg assets/activity-light.svg assets/activity-dark.svg
-          git diff --cached --quiet || (git commit -m "Statistika yangilandi" && git push)
+          git add -A README.md assets/ui assets/stats-light.svg assets/stats-dark.svg assets/activity-light.svg assets/activity-dark.svg
+          git diff --cached --quiet || (git commit -m "Profil yangilandi" && git push)
 
   snake:
     runs-on: ubuntu-latest
