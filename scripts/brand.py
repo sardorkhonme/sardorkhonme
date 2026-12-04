@@ -37,46 +37,6 @@ SOCIAL = {  # platform -> (label, icon)
     "github": ("GitHub", "github"), "facebook": ("Facebook", "facebook"), "linkedin": ("LinkedIn", "linkedin"),
     "youtube": ("YouTube", "youtube"),
 }
-SKILLICONS = set("""
-ableton activitypub actix adonis aftereffects aiscript alpinejs anaconda androidstudio angular ansible apollo
-apple appwrite arch arduino astro atom audition autocad aws azul azure babel bash bevy bitbucket blender
-bootstrap bsd bun c cassandra clion clojure cloudflare cmake codepen coffeescript cpp crystal cs css cypress
-d3 dart debian deno devto discord discordbots discordjs django docker dotnet dynamodb eclipse elasticsearch
-electron elixir elysia emacs ember emotion expressjs fastapi fediverse figma firebase flask flutter forth
-fortran gamemakerstudio gatsby gcp gherkin git github githubactions gitlab gmail godot golang gradle grafana
-graphql gtk gulp haskell haxe haxeflixel heroku hibernate html htmx idea illustrator instagram ipfs java
-javascript jenkins jest jquery julia kafka kali kotlin ktor kubernetes laravel latex less linkedin linux lit
-lua markdown mastodon materialui matlab maven mint misskey mongodb mysql neovim nestjs netlify nextjs nginx
-nim nix nodejs notion npm nuxtjs obsidian ocaml octave opencv openshift openstack p5js perl photoshop php
-phpstorm pinia pkl plan9 planetscale pnpm postgresql postman powershell premiere prisma processing prometheus
-pug pycharm python pytorch qt r rabbitmq rails raspberrypi react reactivex redhat redis redux regex remix
-replit rider robloxstudio rocket rollupjs ros ruby rust sass scala scikitlearn selenium sentry sequelize
-sketchup solidity solidjs spotify spring sqlite stackoverflow styledcomponents sublime supabase svelte svg
-swift symfony tailwindcss tauri tensorflow terraform threejs twitter typescript ubuntu unity unrealengine v
-vala vercel verilog vim visualstudio vite vitest vscode vscodium vuejs vuetify webassembly webflow webpack
-webstorm windicss windows wordpress workers xd yarn yew zig
-""".split())
-TECH_ALIASES = {  # normalised name -> skillicons id
-    "ts": "typescript", "js": "javascript", "next": "nextjs", "node": "nodejs", "express": "expressjs",
-    "tailwind": "tailwindcss", "postgres": "postgresql", "mongo": "mongodb", "py": "python", "go": "golang",
-    "vue": "vuejs", "nuxt": "nuxtjs", "nest": "nestjs", "three": "threejs", "c#": "cs", "csharp": "cs", "c++": "cpp",
-    "html5": "html", "css3": "css", "scss": "sass", "reactnative": "react", "mui": "materialui", "k8s": "kubernetes",
-    "githubactions": "githubactions", "net": "dotnet", ".net": "dotnet", "rn": "react", "gcp": "gcp", "googlecloud": "gcp",
-}
-DEFAULT_TECH = ["TypeScript", "JavaScript", "Next.js", "React", "Tailwind CSS", "Node.js", "Prisma", "PostgreSQL",
-                "Flutter", "Dart", "Figma", "Git", "Docker", "Vercel", "Linux"]  # same default as the admin panel
-
-
-def tech_id(name):
-    """'Next.js 15' -> 'nextjs', 'Tailwind CSS' -> 'tailwindcss'; None when skillicons has no such icon."""
-    n = re.sub(r"\s*v?\d+(\.\d+)*$", "", name.strip().lower())
-    for cand in (n, n.replace(" ", ""), re.sub(r"[\s.\-_&/]", "", n), re.sub(r"[\s.\-_&/]|js$", "", n)):
-        cand = TECH_ALIASES.get(cand, cand)
-        if cand in SKILLICONS:
-            return cand
-    return None
-
-
 SECTIONS = ["Men haqimda", "Ko'nikmalar", "Men qilgan ishlar", "GitHub'dagi faolligim", "Keling, gaplashamiz"]
 
 
@@ -230,11 +190,13 @@ def header(t, hero_art, hero):
 
 # ---------- section title ----------
 def section(n, title, t):
-    tw = measure(title, "b700", 34, -0.6)
-    body = (f'<rect x="0" y="6" width="64" height="48" rx="16" fill="{BRAND}"/>'
-            f'<text x="32" y="39" text-anchor="middle" font-family="{DISPLAY}" font-weight="800" font-size="22" fill="{BRAND_INK}">{n:02d}</text>'
-            f'<text x="82" y="42" font-family="{DISPLAY}" font-weight="700" font-size="34" letter-spacing="-.6" fill="{t["ink"]}">{esc(title)}</text>')
-    return svg(64 + 18 + tw + 6, 60, body, ["b700", "b800"])
+    tw = measure(title, "b700", 30, -0.5)
+    w, h = 8 + 60 + 18 + tw + 28, 64
+    body = (f'<rect x=".5" y=".5" width="{w - 1:.1f}" height="{h - 1}" rx="{(h - 1) / 2}" fill="{t["surface"]}" {stroke(t)}/>'
+            f'<rect x="8" y="8" width="60" height="48" rx="24" fill="{BRAND}"/>'
+            f'<text x="38" y="40" text-anchor="middle" font-family="{DISPLAY}" font-weight="800" font-size="21" fill="{BRAND_INK}">{n:02d}</text>'
+            f'<text x="86" y="42.5" font-family="{DISPLAY}" font-weight="700" font-size="30" letter-spacing="-.5" fill="{t["ink"]}">{esc(title)}</text>')
+    return svg(w, h, body, ["b700", "b800"])
 
 
 # ---------- buttons ----------
@@ -244,7 +206,7 @@ def button(label, ico, t, primary=False, trailing=False):
     x = 62 if ico else 24
     w = x + lw + (36 if trailing else 0) + 22
     fill, ink = (t["pill"], t["pillInk"]) if primary else (t["surface"], t["ink"])
-    body = f'<rect x=".5" y=".5" width="{w - 1:.1f}" height="{h - 1}" rx="27.5" fill="{fill}" {"" if primary else stroke(t)}/>'
+    body = f'<rect x=".5" y=".5" width="{w - 1:.1f}" height="{h - 1}" rx="27.5" fill="{fill}" {'stroke="#ffffff" stroke-opacity=".22"' if primary else stroke(t)}/>'
     if ico:
         body += f'<circle cx="28" cy="28" r="20" fill="{BRAND}"/>' + icon(ico, 17, 17, 22, BRAND_INK, 2)
     body += f'<text x="{x}" y="34" font-family="{BODY}" font-weight="600" font-size="18" fill="{ink}">{esc(label)}</text>'
@@ -315,17 +277,6 @@ def skills(t, items):
     return svg(W, H, "".join(body), ["b700"])
 
 
-def tech(t, raw):
-    m = re.search(r'viewBox="0 0 ([\d.]+) ([\d.]+)"', raw)
-    vw, vh = float(m.group(1)), float(m.group(2))
-    W, P = 1200, 40
-    iw = min(W - 2 * P, vw / vh * 64)
-    ih = iw * vh / vw
-    H = ih + 2 * P
-    inner = re.sub(r'<svg width="[\d.]+" height="[\d.]+"', f'<svg x="{(W - iw) / 2:.1f}" y="{P}" width="{iw:.1f}" height="{ih:.1f}"', raw.strip(), count=1)
-    return svg(W, H, card(W, H, t) + inner, [])
-
-
 # ---------- project card ----------
 def fit_tags(tags, maxw, size, gap):
     tw = lambda s: measure(s, "i600", size) + 28
@@ -392,20 +343,18 @@ def cta(person):
 # ---------- README ----------
 def pic(name, alt, attrs='width="100%"'):
     alt = esc(alt).replace('"', "&quot;")
-    return (f'<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/ui/{name}-dark.svg" />'
-            f'<img src="./assets/ui/{name}-light.svg" {attrs} alt="{alt}" /></picture>')
+    return f'<img src="./assets/ui/{name}-light.svg" {attrs} alt="{alt}" />'
 
 
-def readme(buttons, projects, has_tech):
+def readme(buttons, projects):
     a = lambda url, inner: f'<a href="{url}">{inner}</a>'
     btns = "&nbsp;".join(a(u, pic(n, l, 'height="44"')) for u, n, l in buttons)
-    h = lambda i: f'<p>{pic(f"h{i}", f"{i:02d} {SECTIONS[i - 1]}", chr(104) + chr(101) + "ight=\"40\"")}</p>'
+    h = lambda i: f'<p>{pic(f"h{i}", f"{i:02d} {SECTIONS[i - 1]}", chr(104) + chr(101) + "ight=\"48\"")}</p>'
     rows = []
     for i in range(0, len(projects), 2):
         pair = projects[i:i + 2]
         cells = [a(f"{SITE}/uz/project/{slug}", pic(f"p-{slug}", title, 'width="49%"')) for slug, title in pair]
         rows.append(f'<p align="center">{"&nbsp;".join(cells)}</p>')
-    tech = f'\n\n{pic("tech", "Texnologiyalar")}' if has_tech else ""
     return f'''<!-- Bu fayl scripts/brand.py tomonidan sardorkhon.me ma'lumotlaridan avtomatik yaratiladi. Qo'lda tahrirlamang. -->
 <div align="center">
 
@@ -425,7 +374,7 @@ def readme(buttons, projects, has_tech):
 
 {h(2)}
 
-{pic("skills", "Ko'nikmalar")}{tech}
+{pic("skills", "Ko'nikmalar")}
 
 <br/>
 
@@ -437,22 +386,13 @@ def readme(buttons, projects, has_tech):
 
 {h(4)}
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/stats-dark.svg" />
-  <img src="./assets/stats-light.svg" width="100%" alt="GitHub statistika" />
-</picture>
+<img src="./assets/stats-light.svg" width="100%" alt="GitHub statistika" />
 
 <br/>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/activity-dark.svg" />
-  <img src="./assets/activity-light.svg" width="100%" alt="Oxirgi 31 kunlik faollik" />
-</picture>
+<img src="./assets/activity-light.svg" width="100%" alt="Oxirgi 31 kunlik faollik" />
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/sardorkhonme/sardorkhonme/output/snake-dark.svg" />
-  <img alt="Commitlar ilon bilan" src="https://raw.githubusercontent.com/sardorkhonme/sardorkhonme/output/snake-light.svg" width="100%" />
-</picture>
+<img alt="Commitlar ilon bilan" src="https://raw.githubusercontent.com/sardorkhonme/sardorkhonme/output/snake-light.svg" width="100%" />
 
 <br/>
 
@@ -495,15 +435,6 @@ def main():
         projects.append(dict(slug=p["slug"], title=pick(p.get("title"), None, p["slug"]),
                              tagline=pick(p.get("tagline")), tags=p.get("tags") or [], img=webp_uri(im) if im else None))
 
-    names = (content.get("tech") or {}).get("items")
-    tech_ids = []
-    for nm in names if isinstance(names, list) else DEFAULT_TECH:
-        sid = tech_id(str(nm))
-        if sid and sid not in tech_ids:
-            tech_ids.append(sid)
-
-    tech_raw = {tn: get(f"https://skillicons.dev/icons?i={','.join(tech_ids)}&theme={tn}&perline={len(tech_ids)}", raw=True).decode()
-                for tn in THEMES} if tech_ids else {}
 
     buttons = [(SITE, "btn-site", "sardorkhon.me", "sardorkhon.me", "site", True)]
     for s in sorted(data["social"], key=lambda s: s.get("order_index", 0)):
@@ -520,7 +451,7 @@ def main():
 
     files = {}  # render everything first; touch the disk only once nothing can fail
     w = files.__setitem__
-    for tn, t in THEMES.items():
+    for tn, t in [("light", THEMES["light"])]:  # one set: GitHub only picks <picture> variants on page load
         w(f"header-{tn}.svg", header(t, hero_art, hero))
         for i, s in enumerate(SECTIONS, 1):
             w(f"h{i}-{tn}.svg", section(i, s, t))
@@ -529,12 +460,10 @@ def main():
         w(f"btn-all-{tn}.svg", button("Barcha loyihalar", None, t, trailing=True))
         w(f"about-{tn}.svg", about(t, content, hero, photo))
         w(f"skills-{tn}.svg", skills(t, skill_items))
-        if tech_ids:
-            w(f"tech-{tn}.svg", tech(t, tech_raw[tn]))
         for p in projects:
             w(f"p-{p['slug']}-{tn}.svg", project(t, p["title"], p["tagline"], p["tags"], p["img"]))
     w("cta.svg", cta(person))
-    md = readme([(u, n, alt) for u, n, _, alt, *_ in buttons], [(p["slug"], p["title"]) for p in projects], bool(tech_ids))
+    md = readme([(u, n, alt) for u, n, _, alt, *_ in buttons], [(p["slug"], p["title"]) for p in projects])
 
     os.makedirs(OUT, exist_ok=True)
     for f in os.listdir(OUT):  # drop files of removed projects/socials
@@ -545,7 +474,7 @@ def main():
             f.write(content)
     with open(os.path.join(ROOT, "README.md"), "w") as f:
         f.write(md)
-    print(f"ok: {len(projects)} projects, {len(skill_items)} skills, {len(buttons)} buttons, tech={tech_ids}")
+    print(f"ok: {len(projects)} projects, {len(skill_items)} skills, {len(buttons)} buttons")
 
 
 if __name__ == "__main__":
