@@ -41,6 +41,16 @@ const sardorxon = {
 
 <img src="./assets/activity.svg" width="100%" alt="Oxirgi 31 kunlik faollik" />
 
+## 🐍&nbsp; Commitlarim ilon ovqati
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/sardorkhonme/sardorkhonme/output/snake-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/sardorkhonme/sardorkhonme/output/snake-light.svg" />
+    <img alt="snake" src="https://raw.githubusercontent.com/sardorkhonme/sardorkhonme/output/snake-dark.svg" width="100%" />
+  </picture>
+</p>
+
 <div align="center">
 
 <img src="https://capsule-render.vercel.app/api?type=waving&height=110&section=footer&color=0:6366f1,50:8b5cf6,100:d946ef" width="100%" />
