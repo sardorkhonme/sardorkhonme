@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Generate GitHub stats cards in the sardorkhon.me palette, light + dark:
-assets/stats-{light,dark}.svg and assets/activity-{light,dark}.svg.
+"""Generate GitHub stats cards in the sardorkhon.me palette, one per README language:
+assets/stats-{uz,en,ru}.svg and assets/activity-{uz,en,ru}.svg.
 
 Usage: GH_TOKEN=... python3 scripts/stats.py <username>
 """
@@ -23,6 +23,19 @@ THEMES = {
                   line="#131614", lineop=".1", accent="#0b8f62", head="#131614"),
     "dark": dict(bg="#0e100f", card="#171a18", ink="#f1f4f2", ink2="#c3cac6", muted="#8d9692", faint="#5c6360",
                  line="#ffffff", lineop=".09", accent="#21f1a8", head="#f1f4f2"),
+}
+
+
+STR = {
+    "uz": dict(nums=["Yillik hissa", "Commitlar", "Repolar", "Pull request", "Tillar", "GitHub'da"], yr="yil",
+               stats="GitHub statistikam", langs="Ko'p ishlatadigan tillarim", other="Boshqa", days="Oxirgi 31 kun",
+               sum="{total} ta hissa · eng ko'pi {peak}/kun"),
+    "en": dict(nums=["Contributions", "Commits", "Repos", "Pull requests", "Languages", "On GitHub"], yr="yr",
+               stats="My GitHub stats", langs="Most used languages", other="Other", days="Last 31 days",
+               sum="{total} contributions · peak {peak}/day"),
+    "ru": dict(nums=["Вклад за год", "Коммиты", "Репозитории", "Pull requests", "Языки", "На GitHub"], yr="г.",
+               stats="Моя статистика GitHub", langs="Часто используемые языки", other="Другие", days="За последние 31 день",
+               sum="{total} вкладов · максимум {peak}/день"),
 }
 
 
@@ -68,7 +81,7 @@ def fetch():
     return user, repos
 
 
-def stats_svg(user, repos, t):
+def stats_svg(user, repos, t, S):
     cc = user["contributionsCollection"]
     langs = Counter()
     # each repo has equal weight, so one repo with vendored libraries can't dominate
@@ -82,16 +95,13 @@ def stats_svg(user, repos, t):
     top = langs.most_common(6)
     rest = total - sum(s for _, s in top)
     if rest > 0:
-        top.append(("Boshqa", rest))
+        top.append((S["other"], rest))
 
-    nums = [
-        ("Yillik hissa", cc["contributionCalendar"]["totalContributions"]),
-        ("Commitlar", cc["totalCommitContributions"] + cc["restrictedContributionsCount"]),
-        ("Repolar", user["repositories"]["totalCount"]),
-        ("Pull request", user["pullRequests"]["totalCount"]),
-        ("Tillar", len(langs)),
-        ("GitHub'da", f"{dt.date.today().year - int(user['createdAt'][:4]) or 1}+ yil"),
-    ]
+    vals = [cc["contributionCalendar"]["totalContributions"],
+            cc["totalCommitContributions"] + cc["restrictedContributionsCount"],
+            user["repositories"]["totalCount"], user["pullRequests"]["totalCount"], len(langs),
+            f"{dt.date.today().year - int(user['createdAt'][:4]) or 1}+ {S['yr']}"]
+    nums = list(zip(S["nums"], vals))
 
     W, H = 1200, 300
     o = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" fill="none">',
@@ -102,8 +112,8 @@ def stats_svg(user, repos, t):
          '@keyframes grow{to{transform:scaleX(1)}}</style></defs>',
          f'<rect width="{W}" height="{H}" rx="28" fill="{t['bg']}"/>',
          f'<rect x=".5" y=".5" width="{W-1}" height="{H-1}" rx="27.5" stroke="{t['line']}" stroke-opacity="{t['lineop']}"/>',
-         f'<circle cx="54" cy="54" r="5" fill="#12d593"/><text x="70" y="62" font-family="{DISPLAY}" font-weight="800" font-size="26" fill="{t['head']}">GitHub statistikam</text>',
-         f'<circle cx="646" cy="54" r="5" fill="#12d593"/><text x="662" y="62" font-family="{DISPLAY}" font-weight="800" font-size="26" fill="{t['head']}">Ko\'p ishlatadigan tillarim</text>',
+         f'<circle cx="54" cy="54" r="5" fill="#12d593"/><text x="70" y="62" font-family="{DISPLAY}" font-weight="800" font-size="26" fill="{t['head']}">{S["stats"]}</text>',
+         f'<circle cx="646" cy="54" r="5" fill="#12d593"/><text x="662" y="62" font-family="{DISPLAY}" font-weight="800" font-size="26" fill="{t['head']}">{S["langs"]}</text>',
          f'<path d="M600 48V252" stroke="{t['line']}" stroke-opacity="{t['lineop']}"/>']
 
     for i, (label, val) in enumerate(nums):
@@ -131,7 +141,7 @@ def stats_svg(user, repos, t):
     return "\n".join(o)
 
 
-def activity_svg(user, t):
+def activity_svg(user, t, S):
     days = [d for w in user["contributionsCollection"]["contributionCalendar"]["weeks"] for d in w["contributionDays"]]
     days = days[-31:]
     vals = [d["contributionCount"] for d in days]
@@ -158,8 +168,8 @@ def activity_svg(user, t):
          '.p{animation:p 2.4s ease-in-out infinite}@keyframes p{0%,100%{opacity:.4}50%{opacity:1}}</style></defs>',
          f'<rect width="{W}" height="{H}" rx="28" fill="{t['bg']}"/>',
          f'<rect x=".5" y=".5" width="{W-1}" height="{H-1}" rx="27.5" stroke="{t['line']}" stroke-opacity="{t['lineop']}"/>',
-         f'<circle cx="54" cy="50" r="5" fill="#12d593"/><text x="70" y="58" font-family="{DISPLAY}" font-weight="800" font-size="26" fill="{t['head']}">Oxirgi 31 kun</text>',
-         f'<text x="{W - 48}" y="58" text-anchor="end" font-family="{MONO}" font-weight="600" font-size="15" fill="{t['muted']}">{total} ta hissa · eng ko\'pi {max(vals)}/kun</text>']
+         f'<circle cx="54" cy="50" r="5" fill="#12d593"/><text x="70" y="58" font-family="{DISPLAY}" font-weight="800" font-size="26" fill="{t['head']}">{S["days"]}</text>',
+         f'<text x="{W - 48}" y="58" text-anchor="end" font-family="{MONO}" font-weight="600" font-size="15" fill="{t['muted']}">{S["sum"].format(total=total, peak=max(vals))}</text>']
     for k in range(5):
         y = T + ph * k / 4
         o.append(f'<path d="M{L} {y:.1f}H{W - R}" stroke="{t['line']}" stroke-opacity="{t['lineop']}"/>'
@@ -182,7 +192,8 @@ def activity_svg(user, t):
 if __name__ == "__main__":
     user, repos = fetch()
     os.makedirs(OUT, exist_ok=True)
-    for name, t in THEMES.items():
-        open(os.path.join(OUT, f"stats-{name}.svg"), "w").write(stats_svg(user, repos, t))
-        open(os.path.join(OUT, f"activity-{name}.svg"), "w").write(activity_svg(user, t))
+    t = THEMES["light"]  # one theme: GitHub only resolves <picture> variants on page load
+    for loc, S in STR.items():
+        open(os.path.join(OUT, f"stats-{loc}.svg"), "w").write(stats_svg(user, repos, t, S))
+        open(os.path.join(OUT, f"activity-{loc}.svg"), "w").write(activity_svg(user, t, S))
     print("ok")

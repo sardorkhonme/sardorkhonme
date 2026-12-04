@@ -9,7 +9,8 @@ from functools import lru_cache
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 FONTS = os.path.join(ROOT, "assets", "fonts")
 
-DISPLAY = "Bricolage, 'Bricolage Grotesque', Inter, system-ui, sans-serif"
+# Bricolage has no Cyrillic; those glyphs fall through to Inter (as on the site)
+DISPLAY = "Bricolage, InterS, 'Bricolage Grotesque', Inter, system-ui, sans-serif"
 BODY = "InterS, Inter, system-ui, -apple-system, sans-serif"
 
 # family name in the SVG -> (file, weight)
@@ -18,6 +19,7 @@ FACES = {
     "b800": ("Bricolage", "bricolage-800", 800),
     "i400": ("InterS", "inter-400", 400),
     "i600": ("InterS", "inter-600", 600),
+    "i800": ("InterS", "inter-800", 800),
 }
 
 BRAND, BRAND2, BRAND_INK = "#21f1a8", "#12d593", "#0a1a14"
@@ -45,6 +47,8 @@ def _b64(file):
 def font_css(*keys):
     """@font-face rules for the given FACES keys (only embed what a file uses)."""
     out = []
+    if any(k.startswith("b") for k in keys) and "i800" not in keys:
+        keys = keys + ("i800",)  # Cyrillic fallback for display text
     for k in keys:
         fam, file, w = FACES[k]
         out.append(f"@font-face{{font-family:{fam};font-weight:{w};src:url(data:font/woff2;base64,{_b64(file)}) format('woff2')}}")
@@ -60,8 +64,14 @@ def _font(key):
 
 def measure(text, key, size, spacing=0.0):
     cmap, hmtx, upm = _font(key)
-    w = sum(hmtx[cmap.get(ord(c), ".notdef")][0] for c in text)
-    return w * size / upm + spacing * max(len(text) - 1, 0)
+    fb = _font("i800" if key.startswith("b") else key)
+    w = 0.0
+    for c in text:
+        if ord(c) in cmap:
+            w += hmtx[cmap[ord(c)]][0] / upm
+        else:  # glyph comes from the fallback face
+            w += fb[1][fb[0].get(ord(c), ".notdef")][0] / fb[2]
+    return w * size + spacing * max(len(text) - 1, 0)
 
 
 def wrap(text, key, size, width):
