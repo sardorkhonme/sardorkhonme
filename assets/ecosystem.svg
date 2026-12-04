@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="430" viewBox="0 0 1200 430" fill="none">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#818cf8"/><stop offset="55%" stop-color="#a78bfa"/><stop offset="100%" stop-color="#e879f9"/>
+    </linearGradient>
+    <linearGradient id="c1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#6366f1"/><stop offset="100%" stop-color="#8b5cf6"/></linearGradient>
+    <linearGradient id="c2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#8b5cf6"/><stop offset="100%" stop-color="#a855f7"/></linearGradient>
+    <linearGradient id="c3" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#a855f7"/><stop offset="100%" stop-color="#d946ef"/></linearGradient>
+    <linearGradient id="c4" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c026d3"/><stop offset="100%" stop-color="#ec4899"/></linearGradient>
+    <style>
+      .h{font:800 30px 'Segoe UI',-apple-system,Inter,Helvetica,Arial,sans-serif;letter-spacing:-.5px}
+      .sub{font:500 16px 'SF Mono',Menlo,Consolas,monospace;fill:#71717a}
+      .t{font:700 22px 'Segoe UI',-apple-system,Inter,Helvetica,Arial,sans-serif;fill:#fafafa}
+      .d{font:400 14.5px 'Segoe UI',-apple-system,Inter,Helvetica,Arial,sans-serif;fill:#a1a1aa}
+      .s{font:600 12px 'SF Mono',Menlo,Consolas,monospace;fill:#c4b5fd;letter-spacing:.3px}
+      .card{opacity:0;animation:in .7s cubic-bezier(.2,.8,.2,1) forwards}
+      .k1{animation-delay:.1s}.k2{animation-delay:.3s}.k3{animation-delay:.5s}.k4{animation-delay:.7s}
+      @keyframes in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+      .glow{animation:glow 4s ease-in-out infinite}
+      @keyframes glow{0%,100%{opacity:.35}50%{opacity:.8}}
+      .dash{stroke-dasharray:6 8;animation:dash 1.2s linear infinite}
+      @keyframes dash{to{stroke-dashoffset:-14}}
+    </style>
+  <linearGradient id="hl" gradientUnits="userSpaceOnUse" x1="150" y1="0" x2="1050" y2="0"><stop offset="0%" stop-color="#818cf8"/><stop offset="100%" stop-color="#e879f9"/></linearGradient>
+  </defs>
+
+  <rect width="1200" height="430" rx="28" fill="#0a0a0f"/>
+  <rect x=".5" y=".5" width="1199" height="429" rx="27.5" stroke="#ffffff" stroke-opacity=".08"/>
+
+  <text x="48" y="66" class="h" fill="url(#g)">Tayyorr ekotizimi</text>
+  <text x="48" y="94" class="sub">// men qurayotgan mahsulotlar — g'oyadan production'gacha</text>
+
+  <!-- hub line -->
+  <path class="dash" d="M150 128 H1050" stroke="url(#hl)" stroke-opacity=".6" stroke-width="1.5"/>
+  <circle cx="150" cy="128" r="4" fill="#818cf8"/><circle cx="420" cy="128" r="4" fill="#a78bfa"/>
+  <circle cx="780" cy="128" r="4" fill="#c084fc"/><circle cx="1050" cy="128" r="4" fill="#e879f9"/>
+
+  <!-- card 1 -->
+  <g class="card k1">
+    <rect x="40" y="150" width="262" height="240" rx="22" fill="#13131a" stroke="#ffffff" stroke-opacity=".07"/>
+    <rect class="glow" x="40" y="150" width="262" height="4" rx="2" fill="url(#c1)"/>
+    <rect x="64" y="176" width="48" height="48" rx="14" fill="url(#c1)"/>
+    <path d="M78 192h20M88 192v20" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/>
+    <text x="64" y="256" class="t">Tayyorr.uz</text>
+    <text x="64" y="284" class="d">Prezentatsiya, referat, kurs ishi</text>
+    <text x="64" y="304" class="d">buyurtma qilish platformasi —</text>
+    <text x="64" y="324" class="d">buyurtmachi va tayyorlovchi.</text>
+    <text x="64" y="366" class="s">NEXT.JS · PRISMA · R2</text>
+  </g>
+
+  <!-- card 2 -->
+  <g class="card k2">
+    <rect x="326" y="150" width="262" height="240" rx="22" fill="#13131a" stroke="#ffffff" stroke-opacity=".07"/>
+    <rect class="glow" x="326" y="150" width="262" height="4" rx="2" fill="url(#c2)"/>
+    <rect x="350" y="176" width="48" height="48" rx="14" fill="url(#c2)"/>
+    <path d="M362 210l8-10 7 6 10-13" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="350" y="256" class="t">Tayyorr SMM</text>
+    <text x="350" y="284" class="d">Telegram va ijtimoiy tarmoqlar</text>
+    <text x="350" y="304" class="d">uchun SMM xizmatlari — sayt,</text>
+    <text x="350" y="324" class="d">ilova va Telegram bot.</text>
+    <text x="350" y="366" class="s">BOT · NODE · STATS</text>
+  </g>
+
+  <!-- card 3 -->
+  <g class="card k3">
+    <rect x="612" y="150" width="262" height="240" rx="22" fill="#13131a" stroke="#ffffff" stroke-opacity=".07"/>
+    <rect class="glow" x="612" y="150" width="262" height="4" rx="2" fill="url(#c3)"/>
+    <rect x="636" y="176" width="48" height="48" rx="14" fill="url(#c3)"/>
+    <path d="M654 189v22l18-11z" fill="#fff"/>
+    <text x="636" y="256" class="t">Tayyorr Cinema</text>
+    <text x="636" y="284" class="d">Tayyorr va hamkorlarning</text>
+    <text x="636" y="304" class="d">seriallari, kinolari, multfilmlari —</text>
+    <text x="636" y="324" class="d">mutlaqo bepul.</text>
+    <text x="636" y="366" class="s">STREAMING · WEB · APP</text>
+  </g>
+
+  <!-- card 4 -->
+  <g class="card k4">
+    <rect x="898" y="150" width="262" height="240" rx="22" fill="#13131a" stroke="#ffffff" stroke-opacity=".07"/>
+    <rect class="glow" x="898" y="150" width="262" height="4" rx="2" fill="url(#c4)"/>
+    <rect x="922" y="176" width="48" height="48" rx="14" fill="url(#c4)"/>
+    <rect x="932" y="193" width="28" height="16" rx="8" stroke="#fff" stroke-width="2.6"/>
+    <path d="M940 197v8M936 201h8" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cx="952" cy="201" r="2" fill="#fff"/>
+    <text x="922" y="256" class="t">Tayyorr Games</text>
+    <text x="922" y="284" class="d">Godot 4 da yozilgan Android</text>
+    <text x="922" y="304" class="d">o'yinlar: 3D yuguruvchi, bloklar</text>
+    <text x="922" y="324" class="d">va boshqalar, reyting bilan.</text>
+    <text x="922" y="366" class="s">GODOT 4 · GDSCRIPT · 3D</text>
+  </g>
+</svg>
