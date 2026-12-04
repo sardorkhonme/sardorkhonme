@@ -39,7 +39,7 @@
 
 <img src="./assets/activity-en.svg" width="100%" alt="Activity over the last 31 days" />
 
-<img alt="Contribution snake" src="https://raw.githubusercontent.com/sardorkhonme/sardorkhonme/output/snake-light.svg" width="100%" />
+<img alt="Contribution snake" src="https://raw.githubusercontent.com/sardorkhonme/sardorkhonme/output/snake-dark.svg" width="100%" />
 
 <br/>
 

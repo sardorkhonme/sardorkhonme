@@ -192,7 +192,7 @@ def activity_svg(user, t, S):
 if __name__ == "__main__":
     user, repos = fetch()
     os.makedirs(OUT, exist_ok=True)
-    t = THEMES["light"]  # one theme: GitHub only resolves <picture> variants on page load
+    t = THEMES["dark"]  # one theme (dark first): GitHub only resolves <picture> variants on page load
     for loc, S in STR.items():
         open(os.path.join(OUT, f"stats-{loc}.svg"), "w").write(stats_svg(user, repos, t, S))
         open(os.path.join(OUT, f"activity-{loc}.svg"), "w").write(activity_svg(user, t, S))

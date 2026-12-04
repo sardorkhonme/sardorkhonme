@@ -39,7 +39,7 @@
 
 <img src="./assets/activity-ru.svg" width="100%" alt="Активность за последние 31 день" />
 
-<img alt="Змейка коммитов" src="https://raw.githubusercontent.com/sardorkhonme/sardorkhonme/output/snake-light.svg" width="100%" />
+<img alt="Змейка коммитов" src="https://raw.githubusercontent.com/sardorkhonme/sardorkhonme/output/snake-dark.svg" width="100%" />
 
 <br/>
 

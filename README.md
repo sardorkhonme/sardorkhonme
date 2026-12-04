@@ -39,7 +39,7 @@
 
 <img src="./assets/activity-uz.svg" width="100%" alt="Oxirgi 31 kunlik faollik" />
 
-<img alt="Commitlar ilon bilan" src="https://raw.githubusercontent.com/sardorkhonme/sardorkhonme/output/snake-light.svg" width="100%" />
+<img alt="Commitlar ilon bilan" src="https://raw.githubusercontent.com/sardorkhonme/sardorkhonme/output/snake-dark.svg" width="100%" />
 
 <br/>
 

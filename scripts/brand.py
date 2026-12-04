@@ -223,10 +223,11 @@ def button(label, ico, t, primary=False, trailing=False):
     lw = measure(label, "i600", 18)
     x = 62 if ico else 24
     w = x + lw + (36 if trailing else 0) + 22
-    fill, ink = (t["pill"], t["pillInk"]) if primary else (t["surface"], t["ink"])
-    body = f'<rect x=".5" y=".5" width="{w - 1:.1f}" height="{h - 1}" rx="27.5" fill="{fill}" {'stroke="#ffffff" stroke-opacity=".22"' if primary else stroke(t)}/>'
+    fill, ink = (BRAND, BRAND_INK) if primary else (t["surface"], t["ink"])  # mint reads on white and dark GitHub
+    body = f'<rect x=".5" y=".5" width="{w - 1:.1f}" height="{h - 1}" rx="27.5" fill="{fill}" {"" if primary else stroke(t)}/>'
     if ico:
-        body += f'<circle cx="28" cy="28" r="20" fill="{BRAND}"/>' + icon(ico, 17, 17, 22, BRAND_INK, 2)
+        dot, glyph = (BRAND_INK, BRAND) if primary else (BRAND, BRAND_INK)
+        body += f'<circle cx="28" cy="28" r="20" fill="{dot}"/>' + icon(ico, 17, 17, 22, glyph, 2)
     body += f'<text x="{x}" y="34" font-family="{BODY}" font-weight="600" font-size="18" fill="{ink}">{esc(label)}</text>'
     if trailing:
         body += icon("arrow", x + lw + 12, 17, 22, ink, 2.2)
@@ -365,8 +366,8 @@ def lang_button(label, t, active):
     h = 48
     lw = measure(label, "i600", 17)
     w = 22 + lw + 22
-    fill, ink = (t["pill"], t["pillInk"]) if active else (t["surface"], t["ink"])
-    border = 'stroke="#ffffff" stroke-opacity=".22"' if active else stroke(t)
+    fill, ink = (BRAND, BRAND_INK) if active else (t["surface"], t["ink"])
+    border = "" if active else stroke(t)
     body = (f'<rect x=".5" y=".5" width="{w - 1:.1f}" height="{h - 1}" rx="23.5" fill="{fill}" {border}/>'
             f'<text x="{w / 2:.1f}" y="30" text-anchor="middle" font-family="{BODY}" font-weight="600" font-size="17" fill="{ink}">{esc(label)}</text>')
     return svg(w, h, body, ["i600"])
@@ -429,7 +430,7 @@ def readme(buttons, projects):
 
 <img src="./assets/activity-{LOC}.svg" width="100%" alt="{S["activity"]}" />
 
-<img alt="{S["snake"]}" src="https://raw.githubusercontent.com/sardorkhonme/sardorkhonme/output/snake-light.svg" width="100%" />
+<img alt="{S["snake"]}" src="https://raw.githubusercontent.com/sardorkhonme/sardorkhonme/output/snake-dark.svg" width="100%" />
 
 <br/>
 
@@ -452,7 +453,7 @@ def main():
     data = fetch()
     content, hero = data["content"], data["content"].get("hero") or {}
     hero_art, person = local_art("hero.png", 520), local_art("cta.png", 300)
-    t = THEMES["light"]  # one theme: GitHub only resolves <picture> variants on page load
+    t = THEMES["dark"]  # one theme (dark first): GitHub only resolves <picture> variants on page load
 
     photo_url = (content.get("about") or {}).get("photo_url")
     photo = None
