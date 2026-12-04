@@ -12,8 +12,11 @@ USER = sys.argv[1] if len(sys.argv) > 1 else "sardorkhonme"
 TOKEN = os.environ["GH_TOKEN"]
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets")
 
-FONT = "'Segoe UI',-apple-system,Inter,Helvetica,Arial,sans-serif"
-MONO = "'SF Mono',Menlo,Consolas,monospace"
+from kit import DISPLAY, BODY, font_css
+
+FONT = BODY
+MONO = BODY
+FONTS = "<style>" + font_css("b800", "i400", "i600") + "</style>"
 LANG_COLORS = ["#12d593", "#9b87f5", "#ffcf5c", "#ff8a65", "#5fa0ff", "#5ff5c0", "#e88fd0", "#a3aba7"]
 THEMES = {
     "light": dict(bg="#f6f4ee", card="#ffffff", ink="#131614", ink2="#3c4340", muted="#6b726e", faint="#a3aba7",
@@ -92,15 +95,15 @@ def stats_svg(user, repos, t):
 
     W, H = 1200, 300
     o = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" fill="none">',
-         '<defs><clipPath id="bar"><rect x="640" y="118" width="512" height="14" rx="7"/></clipPath>'
+         FONTS + '<defs><clipPath id="bar"><rect x="640" y="118" width="512" height="14" rx="7"/></clipPath>'
          '<style>.n{opacity:0;animation:in .7s cubic-bezier(.2,.8,.2,1) forwards}'
          '@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}'
          '.grow{transform-origin:640px 0;transform:scaleX(0);animation:grow 1.4s cubic-bezier(.2,.8,.2,1) .3s forwards}'
          '@keyframes grow{to{transform:scaleX(1)}}</style></defs>',
          f'<rect width="{W}" height="{H}" rx="28" fill="{t['bg']}"/>',
          f'<rect x=".5" y=".5" width="{W-1}" height="{H-1}" rx="27.5" stroke="{t['line']}" stroke-opacity="{t['lineop']}"/>',
-         f'<circle cx="54" cy="54" r="5" fill="#12d593"/><text x="70" y="62" font-family="{FONT}" font-weight="800" font-size="26" fill="{t['head']}">GitHub statistikam</text>',
-         f'<circle cx="646" cy="54" r="5" fill="#12d593"/><text x="662" y="62" font-family="{FONT}" font-weight="800" font-size="26" fill="{t['head']}">Ko\'p ishlatadigan tillarim</text>',
+         f'<circle cx="54" cy="54" r="5" fill="#12d593"/><text x="70" y="62" font-family="{DISPLAY}" font-weight="800" font-size="26" fill="{t['head']}">GitHub statistikam</text>',
+         f'<circle cx="646" cy="54" r="5" fill="#12d593"/><text x="662" y="62" font-family="{DISPLAY}" font-weight="800" font-size="26" fill="{t['head']}">Ko\'p ishlatadigan tillarim</text>',
          f'<path d="M600 48V252" stroke="{t['line']}" stroke-opacity="{t['lineop']}"/>']
 
     for i, (label, val) in enumerate(nums):
@@ -108,7 +111,7 @@ def stats_svg(user, repos, t):
         x, y = 48 + col * 180, 100 + row * 92
         o.append(f'<g class="n" style="animation-delay:{.1 + i * .08:.2f}s">'
                  f'<rect x="{x}" y="{y}" width="164" height="78" rx="18" fill="{t['card']}" stroke="{t['line']}" stroke-opacity="{t['lineop']}"/>'
-                 f'<text x="{x + 18}" y="{y + 42}" font-family="{FONT}" font-weight="800" font-size="28" fill="{t['ink']}">{escape(str(val))}</text>'
+                 f'<text x="{x + 18}" y="{y + 42}" font-family="{DISPLAY}" font-weight="800" font-size="28" fill="{t['ink']}">{escape(str(val))}</text>'
                  f'<text x="{x + 18}" y="{y + 64}" font-family="{MONO}" font-weight="600" font-size="12" fill="{t['accent']}">{escape(label.upper())}</text></g>')
 
     o.append('<g clip-path="url(#bar)"><g class="grow">')
@@ -148,14 +151,14 @@ def activity_svg(user, t):
     area = line + f" L{pts[-1][0]:.1f} {T + ph} L{pts[0][0]:.1f} {T + ph} Z"
     total = sum(vals)
     o = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" fill="none">',
-         f'<defs><linearGradient id="a" x1="0" y1="{T}" x2="0" y2="{T + ph}" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#21f1a8" stop-opacity=".4"/>'
+         FONTS + f'<defs><linearGradient id="a" x1="0" y1="{T}" x2="0" y2="{T + ph}" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#21f1a8" stop-opacity=".4"/>'
          '<stop offset="100%" stop-color="#21f1a8" stop-opacity="0"/></linearGradient>'
          '<style>.draw{stroke-dasharray:3000;stroke-dashoffset:3000;animation:draw 2.2s cubic-bezier(.4,0,.2,1) forwards}'
          '@keyframes draw{to{stroke-dashoffset:0}}.fade{opacity:0;animation:fade 1s ease 1.2s forwards}@keyframes fade{to{opacity:1}}'
          '.p{animation:p 2.4s ease-in-out infinite}@keyframes p{0%,100%{opacity:.4}50%{opacity:1}}</style></defs>',
          f'<rect width="{W}" height="{H}" rx="28" fill="{t['bg']}"/>',
          f'<rect x=".5" y=".5" width="{W-1}" height="{H-1}" rx="27.5" stroke="{t['line']}" stroke-opacity="{t['lineop']}"/>',
-         f'<circle cx="54" cy="50" r="5" fill="#12d593"/><text x="70" y="58" font-family="{FONT}" font-weight="800" font-size="26" fill="{t['head']}">Oxirgi 31 kun</text>',
+         f'<circle cx="54" cy="50" r="5" fill="#12d593"/><text x="70" y="58" font-family="{DISPLAY}" font-weight="800" font-size="26" fill="{t['head']}">Oxirgi 31 kun</text>',
          f'<text x="{W - 48}" y="58" text-anchor="end" font-family="{MONO}" font-weight="600" font-size="15" fill="{t['muted']}">{total} ta hissa · eng ko\'pi {max(vals)}/kun</text>']
     for k in range(5):
         y = T + ph * k / 4

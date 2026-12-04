@@ -1,97 +1,34 @@
 <div align="center">
 
-<a href="https://sardorkhon.me">
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/header-dark.svg" />
-  <img src="./assets/header-light.svg" width="100%" alt="Sardorxon Valiyev — dasturchi va dizayner" />
-</picture>
-</a>
+<a href="https://sardorkhon.me"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/ui/header-dark.svg" /><img src="./assets/ui/header-light.svg" width="100%" alt="Sardorxon Valiyev — dasturchi va dizayner" /></picture></a>
 
-<br/>
-
-<a href="https://sardorkhon.me"><img src="https://img.shields.io/badge/sardorkhon.me-131614?style=for-the-badge&logo=googlechrome&logoColor=21f1a8" alt="sardorkhon.me" /></a>&nbsp;<a href="https://t.me/sardorkhon_me"><img src="https://img.shields.io/badge/Telegram-131614?style=for-the-badge&logo=telegram&logoColor=21f1a8" alt="Telegram" /></a>&nbsp;<a href="https://t.me/xullas_uchnuqta"><img src="https://img.shields.io/badge/Kanal-131614?style=for-the-badge&logo=telegram&logoColor=21f1a8" alt="Kanal" /></a>&nbsp;<a href="https://www.instagram.com/sardorkhon.me"><img src="https://img.shields.io/badge/Instagram-131614?style=for-the-badge&logo=instagram&logoColor=21f1a8" alt="Instagram" /></a>
+<p><a href="https://sardorkhon.me"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/ui/btn-site-dark.svg" /><img src="./assets/ui/btn-site-light.svg" height="44" alt="sardorkhon.me" /></picture></a>&nbsp;<a href="https://t.me/sardorkhon_me"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/ui/btn-telegram-dark.svg" /><img src="./assets/ui/btn-telegram-light.svg" height="44" alt="Telegram" /></picture></a>&nbsp;<a href="https://t.me/xullas_uchnuqta"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/ui/btn-kanal-dark.svg" /><img src="./assets/ui/btn-kanal-light.svg" height="44" alt="Telegram kanal" /></picture></a>&nbsp;<a href="https://www.instagram.com/sardorkhon.me"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/ui/btn-instagram-dark.svg" /><img src="./assets/ui/btn-instagram-light.svg" height="44" alt="Instagram" /></picture></a></p>
 
 </div>
 
 <br/>
 
-### <img src="https://img.shields.io/badge/01-21f1a8?style=flat-square" height="22" align="center" /> &nbsp;Men haqimda
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/ui/h1-dark.svg" /><img src="./assets/ui/h1-light.svg" height="40" alt="01 Men haqimda" /></picture></p>
 
-Veb va mobil dasturlashda ijodiy, puxta yechimlar yaratishni yaxshi ko'raman. **Next.js, TypeScript va Flutter** bilan ishlayman, foydalanuvchi tajribasi va dizaynga katta e'tibor beraman. Hozir **[Tayyorr](https://tayyorr.uz)** ekotizimini quryapman: talabalar marketpleysi, SMM xizmati, o'zbek kinoplatformasi va ularni birlashtiruvchi mobil ilova.
+<a href="https://sardorkhon.me/uz/#about"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/ui/about-dark.svg" /><img src="./assets/ui/about-light.svg" width="100%" alt="Veb va mobil dasturlashda ijodiy, puxta yechimlar yarataman. Next.js, TypeScript va Flutter bilan ishlayman." /></picture></a>
 
-- **Puxtalik** — har bir piksel va qator kod o'z o'rnida.
-- **Tezlik** — tez yuklanadigan, silliq ishlaydigan interfeyslar.
-- **Estetika** — ko'zni quvontiradigan, tushunarli dizayn.
+<br/>
 
-### <img src="https://img.shields.io/badge/02-21f1a8?style=flat-square" height="22" align="center" /> &nbsp;Texnologiyalar
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/ui/h2-dark.svg" /><img src="./assets/ui/h2-light.svg" height="40" alt="02 Texnologiyalar" /></picture></p>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/skills-dark.svg" />
-  <img src="assets/skills-light.svg" alt="Texnologiyalar" />
-</picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/ui/tech-dark.svg" /><img src="./assets/ui/tech-light.svg" width="100%" alt="TypeScript, JavaScript, Next.js, React, Tailwind CSS, Node.js, Prisma, PostgreSQL, Flutter, Dart, Figma, Git, Docker, Vercel, Linux" /></picture>
 
-### <img src="https://img.shields.io/badge/03-21f1a8?style=flat-square" height="22" align="center" /> &nbsp;Men qilgan ishlar
+<br/>
 
-<table>
-<tr>
-<td width="50%" valign="top">
-<a href="https://sardorkhon.me/uz/project/tayyorr-plus"><img src="./assets/projects/tayyorr-plus.jpg" width="100%" alt="tayyorr+" /></a>
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/ui/h3-dark.svg" /><img src="./assets/ui/h3-light.svg" height="40" alt="03 Men qilgan ishlar" /></picture></p>
 
-**[tayyorr+](https://sardorkhon.me/uz/project/tayyorr-plus)**<br/>
-<sub>Tayyorr xizmatlarini birlashtiruvchi ekotizim: Tayyorr.uz, Tayyorr SMM, Tayyorr Cinema va mobil ilova —…</sub>
+<p align="center"><a href="https://sardorkhon.me/uz/project/tayyorr-plus"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/ui/p-tayyorr-plus-dark.svg" /><img src="./assets/ui/p-tayyorr-plus-light.svg" width="49%" alt="tayyorr+" /></picture></a>&nbsp;<a href="https://sardorkhon.me/uz/project/tayyorr-uz"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/ui/p-tayyorr-uz-dark.svg" /><img src="./assets/ui/p-tayyorr-uz-light.svg" width="49%" alt="Tayyorr.uz" /></picture></a></p>
+<p align="center"><a href="https://sardorkhon.me/uz/project/tayyorr-smm"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/ui/p-tayyorr-smm-dark.svg" /><img src="./assets/ui/p-tayyorr-smm-light.svg" width="49%" alt="Tayyorr SMM" /></picture></a>&nbsp;<a href="https://sardorkhon.me/uz/project/tayyorr-cinema"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/ui/p-tayyorr-cinema-dark.svg" /><img src="./assets/ui/p-tayyorr-cinema-light.svg" width="49%" alt="Tayyorr Cinema" /></picture></a></p>
+<p align="center"><a href="https://sardorkhon.me/uz/project/tayyorr-app"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/ui/p-tayyorr-app-dark.svg" /><img src="./assets/ui/p-tayyorr-app-light.svg" width="49%" alt="Tayyorr mobil ilovasi" /></picture></a>&nbsp;<a href="https://sardorkhon.me/uz/project/fond-mahalla"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/ui/p-fond-mahalla-dark.svg" /><img src="./assets/ui/p-fond-mahalla-light.svg" width="49%" alt="Mahalla xayriya jamoat fondi" /></picture></a></p>
 
-`TypeScript` `Next.js` `React` `Tailwind CSS` `Prisma`
-</td>
-<td width="50%" valign="top">
-<a href="https://sardorkhon.me/uz/project/tayyorr-uz"><img src="./assets/projects/tayyorr-uz.jpg" width="100%" alt="Tayyorr.uz" /></a>
+<p align="right"><a href="https://sardorkhon.me/uz/projects"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/ui/btn-all-dark.svg" /><img src="./assets/ui/btn-all-light.svg" height="44" alt="Barcha loyihalar" /></picture></a></p>
 
-**[Tayyorr.uz](https://sardorkhon.me/uz/project/tayyorr-uz)**<br/>
-<sub>Talabalar uchun marketpleys: prezentatsiya, referat, kurs ishi va diplom ishini ishonchli tayyorlovchilarga…</sub>
-
-`TypeScript` `Next.js 15` `React` `Tailwind CSS` `Prisma`
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-<a href="https://sardorkhon.me/uz/project/tayyorr-smm"><img src="./assets/projects/tayyorr-smm.jpg" width="100%" alt="Tayyorr SMM" /></a>
-
-**[Tayyorr SMM](https://sardorkhon.me/uz/project/tayyorr-smm)**<br/>
-<sub>Instagram, Telegram, TikTok, YouTube va boshqa tarmoqlar uchun obunachi, layk va ko'rishlar — bir necha…</sub>
-
-`TypeScript` `Next.js 15` `React` `Tailwind CSS` `Prisma`
-</td>
-<td width="50%" valign="top">
-<a href="https://sardorkhon.me/uz/project/tayyorr-cinema"><img src="./assets/projects/tayyorr-cinema.jpg" width="100%" alt="Tayyorr Cinema" /></a>
-
-**[Tayyorr Cinema](https://sardorkhon.me/uz/project/tayyorr-cinema)**<br/>
-<sub>Tayyorr Cinema va hamkorlar ishlab chiqargan o'zbek seriallari, kinolari va multfilmlari platformasi —…</sub>
-
-`TypeScript` `Next.js 15` `React` `Tailwind CSS` `Prisma`
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-<a href="https://sardorkhon.me/uz/project/tayyorr-app"><img src="./assets/projects/tayyorr-app.jpg" width="100%" alt="Tayyorr mobil ilovasi" /></a>
-
-**[Tayyorr mobil ilovasi](https://sardorkhon.me/uz/project/tayyorr-app)**<br/>
-<sub>tayyorr+ ekotizimining Android ilovasi: Tayyorr.uz, Tayyorr SMM va Tayyorr Cinema — bitta ilovada, to'liq…</sub>
-
-`Dart` `Flutter` `flutter_bloc` `Dio` `Hive`
-</td>
-<td width="50%" valign="top">
-<a href="https://sardorkhon.me/uz/project/fond-mahalla"><img src="./assets/projects/fond-mahalla.jpg" width="100%" alt="“Mahalla” xayriya jamoat fondi" /></a>
-
-**[“Mahalla” xayriya jamoat fondi](https://sardorkhon.me/uz/project/fond-mahalla)**<br/>
-<sub>Fond faoliyati, xayriya loyihalari, yangiliklar va ochiq ma’lumotlarni bir joyda taqdim etuvchi veb-sayt.</sub>
-
-`Next.js 15` `React` `TypeScript` `Tailwind CSS` `Prisma`
-</td>
-</tr>
-</table>
-
-<p align="right"><a href="https://sardorkhon.me/uz/projects"><b>Barcha loyihalar →</b></a></p>
-
-### <img src="https://img.shields.io/badge/04-21f1a8?style=flat-square" height="22" align="center" /> &nbsp;GitHub'dagi faolligim
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/ui/h4-dark.svg" /><img src="./assets/ui/h4-light.svg" height="40" alt="04 GitHub'dagi faolligim" /></picture></p>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/stats-dark.svg" />
@@ -110,13 +47,15 @@ Veb va mobil dasturlashda ijodiy, puxta yechimlar yaratishni yaxshi ko'raman. **
   <img alt="Commitlar ilon bilan" src="https://raw.githubusercontent.com/sardorkhonme/sardorkhonme/output/snake-light.svg" width="100%" />
 </picture>
 
-### <img src="https://img.shields.io/badge/05-21f1a8?style=flat-square" height="22" align="center" /> &nbsp;Keling, gaplashamiz
+<br/>
 
-<a href="https://sardorkhon.me/uz/#contact"><img src="./assets/cta.svg" width="100%" alt="Loyihangizni birga hayotga tatbiq etaylik" /></a>
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/ui/h5-dark.svg" /><img src="./assets/ui/h5-light.svg" height="40" alt="05 Keling, gaplashamiz" /></picture></p>
+
+<a href="https://sardorkhon.me/uz/#contact"><img src="./assets/ui/cta.svg" width="100%" alt="Loyihangizni birga hayotga tatbiq etaylik" /></a>
 
 <div align="center">
 
-**Telegram:** [@sardorkhon_me](https://t.me/sardorkhon_me) &nbsp;·&nbsp; **Kanal:** [@xullas_uchnuqta](https://t.me/xullas_uchnuqta) &nbsp;·&nbsp; **Sayt:** [sardorkhon.me](https://sardorkhon.me)
+<p><a href="https://sardorkhon.me"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/ui/btn-site-dark.svg" /><img src="./assets/ui/btn-site-light.svg" height="44" alt="sardorkhon.me" /></picture></a>&nbsp;<a href="https://t.me/sardorkhon_me"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/ui/btn-telegram-dark.svg" /><img src="./assets/ui/btn-telegram-light.svg" height="44" alt="Telegram" /></picture></a>&nbsp;<a href="https://t.me/xullas_uchnuqta"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/ui/btn-kanal-dark.svg" /><img src="./assets/ui/btn-kanal-light.svg" height="44" alt="Telegram kanal" /></picture></a>&nbsp;<a href="https://www.instagram.com/sardorkhon.me"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/ui/btn-instagram-dark.svg" /><img src="./assets/ui/btn-instagram-light.svg" height="44" alt="Instagram" /></picture></a></p>
 
 <sub>© 2026 Sardorxon Valiyev</sub>
 
