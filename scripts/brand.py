@@ -27,6 +27,8 @@ ICONS = {  # 24px grid, stroked
     "facebook": '<path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>',
     "linkedin": '<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/>',
     "youtube": '<rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="m10 9 5 3-5 3z"/>',
+    "mail": '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/>',
+    "phone": '<path d="M5 4h3.5l1.8 4.5-2.3 1.4a11 11 0 0 0 6.1 6.1l1.4-2.3L20 15.5V19a1.5 1.5 0 0 1-1.6 1.5A16.5 16.5 0 0 1 3.5 5.6 1.5 1.5 0 0 1 5 4z"/>',
     "arrow": '<path d="M5 12h14M13 6l6 6-6 6"/>',
     "arrow-up": '<path d="M7 17 17 7M8 7h9v9"/>',
 }
@@ -35,14 +37,46 @@ SOCIAL = {  # platform -> (label, icon)
     "github": ("GitHub", "github"), "facebook": ("Facebook", "facebook"), "linkedin": ("LinkedIn", "linkedin"),
     "youtube": ("YouTube", "youtube"),
 }
-TECH = [  # (regex on a project tag, skillicons id)
-    (r"^typescript$", "ts"), (r"^javascript$", "js"), (r"^next\.?js", "nextjs"), (r"^react", "react"),
-    (r"^tailwind", "tailwind"), (r"^node", "nodejs"), (r"^express", "express"), (r"^prisma$", "prisma"),
-    (r"^postgre", "postgres"), (r"^mongo", "mongodb"), (r"^flutter$", "flutter"), (r"^dart$", "dart"),
-    (r"^firebase$", "firebase"), (r"^supabase$", "supabase"), (r"^redux", "redux"), (r"^vue", "vue"),
-    (r"^python$", "py"), (r"^docker$", "docker"), (r"^figma$", "figma"), (r"^html", "html"), (r"^css$", "css"),
-    (r"^sass|^scss", "sass"), (r"^git", "git"), (r"^vercel$", "vercel"), (r"^redis$", "redis"), (r"^nest", "nestjs"),
-]
+SKILLICONS = set("""
+ableton activitypub actix adonis aftereffects aiscript alpinejs anaconda androidstudio angular ansible apollo
+apple appwrite arch arduino astro atom audition autocad aws azul azure babel bash bevy bitbucket blender
+bootstrap bsd bun c cassandra clion clojure cloudflare cmake codepen coffeescript cpp crystal cs css cypress
+d3 dart debian deno devto discord discordbots discordjs django docker dotnet dynamodb eclipse elasticsearch
+electron elixir elysia emacs ember emotion expressjs fastapi fediverse figma firebase flask flutter forth
+fortran gamemakerstudio gatsby gcp gherkin git github githubactions gitlab gmail godot golang gradle grafana
+graphql gtk gulp haskell haxe haxeflixel heroku hibernate html htmx idea illustrator instagram ipfs java
+javascript jenkins jest jquery julia kafka kali kotlin ktor kubernetes laravel latex less linkedin linux lit
+lua markdown mastodon materialui matlab maven mint misskey mongodb mysql neovim nestjs netlify nextjs nginx
+nim nix nodejs notion npm nuxtjs obsidian ocaml octave opencv openshift openstack p5js perl photoshop php
+phpstorm pinia pkl plan9 planetscale pnpm postgresql postman powershell premiere prisma processing prometheus
+pug pycharm python pytorch qt r rabbitmq rails raspberrypi react reactivex redhat redis redux regex remix
+replit rider robloxstudio rocket rollupjs ros ruby rust sass scala scikitlearn selenium sentry sequelize
+sketchup solidity solidjs spotify spring sqlite stackoverflow styledcomponents sublime supabase svelte svg
+swift symfony tailwindcss tauri tensorflow terraform threejs twitter typescript ubuntu unity unrealengine v
+vala vercel verilog vim visualstudio vite vitest vscode vscodium vuejs vuetify webassembly webflow webpack
+webstorm windicss windows wordpress workers xd yarn yew zig
+""".split())
+TECH_ALIASES = {  # normalised name -> skillicons id
+    "ts": "typescript", "js": "javascript", "next": "nextjs", "node": "nodejs", "express": "expressjs",
+    "tailwind": "tailwindcss", "postgres": "postgresql", "mongo": "mongodb", "py": "python", "go": "golang",
+    "vue": "vuejs", "nuxt": "nuxtjs", "nest": "nestjs", "three": "threejs", "c#": "cs", "csharp": "cs", "c++": "cpp",
+    "html5": "html", "css3": "css", "scss": "sass", "reactnative": "react", "mui": "materialui", "k8s": "kubernetes",
+    "githubactions": "githubactions", "net": "dotnet", ".net": "dotnet", "rn": "react", "gcp": "gcp", "googlecloud": "gcp",
+}
+DEFAULT_TECH = ["TypeScript", "JavaScript", "Next.js", "React", "Tailwind CSS", "Node.js", "Prisma", "PostgreSQL",
+                "Flutter", "Dart", "Figma", "Git", "Docker", "Vercel", "Linux"]  # same default as the admin panel
+
+
+def tech_id(name):
+    """'Next.js 15' -> 'nextjs', 'Tailwind CSS' -> 'tailwindcss'; None when skillicons has no such icon."""
+    n = re.sub(r"\s*v?\d+(\.\d+)*$", "", name.strip().lower())
+    for cand in (n, n.replace(" ", ""), re.sub(r"[\s.\-_&/]", "", n), re.sub(r"[\s.\-_&/]|js$", "", n)):
+        cand = TECH_ALIASES.get(cand, cand)
+        if cand in SKILLICONS:
+            return cand
+    return None
+
+
 SECTIONS = ["Men haqimda", "Ko'nikmalar", "Men qilgan ishlar", "GitHub'dagi faolligim", "Keling, gaplashamiz"]
 
 
@@ -149,13 +183,11 @@ def header(t, hero_art, hero):
     while tsz > 15 and len(wrap(text, "i400", tsz, 580)) > 2:
         tsz -= 1
     tl = clamp_lines(text, "i400", tsz, 580, 2)
-    lift = 26 if len(tl) > 1 else 0
+    lift = 41 + 14 * (len(tl) - 1)  # centre the block vertically in the 460px card
     y = lambda v: v - lift
     pill = "".join(
         f'<text class="r" x="344" y="{y(352)}" text-anchor="middle" font-family="{BODY}" font-weight="600" font-size="{rsize}" '
         f'fill="{t["pillInk"]}" style="animation-delay:{i * step:.1f}s">{esc(r)}</text>' for i, r in enumerate(roles))
-    chip = "Dasturchi va dizayner"
-    chip_w = 58 + measure(chip, "i600", 16)
     last_w = measure(last or first, "b800", nsize, -2.5)
     css = (".up{opacity:0;animation:up .9s cubic-bezier(.16,1,.3,1) forwards}"
            "@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}"
@@ -164,7 +196,7 @@ def header(t, hero_art, hero):
            f".r{{opacity:0;animation:role {total:.1f}s infinite}}"
            f"@keyframes role{{0%{{opacity:0;transform:translateY(10px)}}2%,{100 / n - 3:.1f}%{{opacity:1;transform:none}}{100 / n:.1f}%,100%{{opacity:0;transform:translateY(-10px)}}}}"
            ".fl{animation:fl 6s ease-in-out infinite}@keyframes fl{50%{transform:translateY(-10px)}}"
-           f".dot{{animation:dot 2s ease-out infinite;transform-origin:64px {y(72)}px}}@keyframes dot{{0%{{transform:scale(1);opacity:.6}}100%{{transform:scale(3);opacity:0}}}}")
+           "")
     if n == 1:
         css += ".r{animation:none;opacity:1}"
     body = f'''
@@ -179,11 +211,6 @@ def header(t, hero_art, hero):
   <rect x="0" y="330" width="220" height="130" fill="url(#dots)"/>
 </g>
 <rect x=".5" y=".5" width="1199" height="459" rx="35.5" {stroke(t)}/>
-<g class="up" style="animation-delay:.05s">
-  <rect x="44" y="{y(52)}" width="{chip_w:.0f}" height="40" rx="20" fill="{t["surface"]}" {stroke(t)}/>
-  <circle class="dot" cx="64" cy="{y(72)}" r="5" fill="{BRAND2}"/><circle cx="64" cy="{y(72)}" r="5" fill="{BRAND2}"/>
-  <text x="80" y="{y(77.5)}" font-family="{BODY}" font-weight="600" font-size="16" fill="{t["ink2"]}">{chip}</text>
-</g>
 <text class="up" style="animation-delay:.15s" x="48" y="{y(142)}" font-family="{BODY}" font-weight="400" font-size="25" fill="{t["muted"]}">{esc(eyebrow)}</text>
 <text class="up" style="animation-delay:.25s" x="44" y="{y(216)}" font-family="{DISPLAY}" font-weight="800" font-size="{nsize}" letter-spacing="-2.5" fill="{t["ink"]}">{esc(first)}</text>
 <g class="up" style="animation-delay:.35s">
@@ -468,13 +495,12 @@ def main():
         projects.append(dict(slug=p["slug"], title=pick(p.get("title"), None, p["slug"]),
                              tagline=pick(p.get("tagline")), tags=p.get("tags") or [], img=webp_uri(im) if im else None))
 
-    tags = [tg for p in data["projects"] for tg in (p.get("tags") or [])]
+    names = (content.get("tech") or {}).get("items")
     tech_ids = []
-    for tg in tags:
-        for rx, sid in TECH:
-            if re.search(rx, tg.strip(), re.I) and sid not in tech_ids:
-                tech_ids.append(sid)
-                break
+    for nm in names if isinstance(names, list) else DEFAULT_TECH:
+        sid = tech_id(str(nm))
+        if sid and sid not in tech_ids:
+            tech_ids.append(sid)
 
     tech_raw = {tn: get(f"https://skillicons.dev/icons?i={','.join(tech_ids)}&theme={tn}&perline={len(tech_ids)}", raw=True).decode()
                 for tn in THEMES} if tech_ids else {}
@@ -485,6 +511,12 @@ def main():
         if plat in SOCIAL and url.startswith("http"):
             label, ico = SOCIAL[plat]
             buttons.append((url, f"btn-{plat}", label, label, ico, False))
+    contact = content.get("contact") or {}
+    email, phone = (contact.get("email") or "").strip(), (contact.get("phone") or "").strip()
+    if "@" in email:
+        buttons.append(("mailto:" + email, "btn-email", email, "Email", "mail", False))
+    if phone:  # GitHub strips tel: links, so the button opens the site's contact section
+        buttons.append((SITE + "/uz/#contact", "btn-phone", phone, "Telefon", "phone", False))
 
     files = {}  # render everything first; touch the disk only once nothing can fail
     w = files.__setitem__
@@ -502,7 +534,7 @@ def main():
         for p in projects:
             w(f"p-{p['slug']}-{tn}.svg", project(t, p["title"], p["tagline"], p["tags"], p["img"]))
     w("cta.svg", cta(person))
-    md = readme([(u, n, l) for u, n, l, *_ in buttons], [(p["slug"], p["title"]) for p in projects], bool(tech_ids))
+    md = readme([(u, n, alt) for u, n, _, alt, *_ in buttons], [(p["slug"], p["title"]) for p in projects], bool(tech_ids))
 
     os.makedirs(OUT, exist_ok=True)
     for f in os.listdir(OUT):  # drop files of removed projects/socials
