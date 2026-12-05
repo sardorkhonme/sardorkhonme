@@ -5,7 +5,7 @@
 
 <a href="https://sardorkhon.me/uz/"><img src="./assets/ui/header-uz.svg" width="100%" alt="Sardorxon Valiyev" /></a>
 
-<p><a href="https://sardorkhon.me/uz/"><img src="./assets/ui/btn-site-uz.svg" height="44" alt="sardorkhon.me" /></a>&nbsp;<a href="https://t.me/sardorkhon_me"><img src="./assets/ui/btn-telegram-uz.svg" height="44" alt="Telegram" /></a>&nbsp;<a href="https://t.me/xullas_uchnuqta"><img src="./assets/ui/btn-telegram_channel-uz.svg" height="44" alt="Kanal" /></a>&nbsp;<a href="https://www.instagram.com/sardorkhon.me"><img src="./assets/ui/btn-instagram-uz.svg" height="44" alt="Instagram" /></a>&nbsp;<a href="mailto:sardorxonvvaliyev006@gmail.com"><img src="./assets/ui/btn-email-uz.svg" height="44" alt="Email" /></a>&nbsp;<a href="https://sardorkhon.me/uz/#contact"><img src="./assets/ui/btn-phone-uz.svg" height="44" alt="Telefon" /></a></p>
+<p><a href="https://sardorkhon.me/uz/"><img src="./assets/ui/btn-site-uz.svg" height="44" alt="sardorkhon.me" /></a>&nbsp;<a href="https://t.me/sardorkhon_me"><img src="./assets/ui/btn-telegram-uz.svg" height="44" alt="Telegram" /></a>&nbsp;<a href="https://t.me/xullas_uchnuqta"><img src="./assets/ui/btn-telegram_channel-uz.svg" height="44" alt="Kanal" /></a>&nbsp;<a href="https://www.instagram.com/sardorkhon.me"><img src="./assets/ui/btn-instagram-uz.svg" height="44" alt="Instagram" /></a>&nbsp;<a href="mailto:sardorkhonme@gmail.com"><img src="./assets/ui/btn-email-uz.svg" height="44" alt="Email" /></a>&nbsp;<a href="https://sardorkhon.me/uz/#contact"><img src="./assets/ui/btn-phone-uz.svg" height="44" alt="Telefon" /></a></p>
 
 </div>
 
@@ -49,7 +49,7 @@
 
 <div align="center">
 
-<p><a href="https://sardorkhon.me/uz/"><img src="./assets/ui/btn-site-uz.svg" height="44" alt="sardorkhon.me" /></a>&nbsp;<a href="https://t.me/sardorkhon_me"><img src="./assets/ui/btn-telegram-uz.svg" height="44" alt="Telegram" /></a>&nbsp;<a href="https://t.me/xullas_uchnuqta"><img src="./assets/ui/btn-telegram_channel-uz.svg" height="44" alt="Kanal" /></a>&nbsp;<a href="https://www.instagram.com/sardorkhon.me"><img src="./assets/ui/btn-instagram-uz.svg" height="44" alt="Instagram" /></a>&nbsp;<a href="mailto:sardorxonvvaliyev006@gmail.com"><img src="./assets/ui/btn-email-uz.svg" height="44" alt="Email" /></a>&nbsp;<a href="https://sardorkhon.me/uz/#contact"><img src="./assets/ui/btn-phone-uz.svg" height="44" alt="Telefon" /></a></p>
+<p><a href="https://sardorkhon.me/uz/"><img src="./assets/ui/btn-site-uz.svg" height="44" alt="sardorkhon.me" /></a>&nbsp;<a href="https://t.me/sardorkhon_me"><img src="./assets/ui/btn-telegram-uz.svg" height="44" alt="Telegram" /></a>&nbsp;<a href="https://t.me/xullas_uchnuqta"><img src="./assets/ui/btn-telegram_channel-uz.svg" height="44" alt="Kanal" /></a>&nbsp;<a href="https://www.instagram.com/sardorkhon.me"><img src="./assets/ui/btn-instagram-uz.svg" height="44" alt="Instagram" /></a>&nbsp;<a href="mailto:sardorkhonme@gmail.com"><img src="./assets/ui/btn-email-uz.svg" height="44" alt="Email" /></a>&nbsp;<a href="https://sardorkhon.me/uz/#contact"><img src="./assets/ui/btn-phone-uz.svg" height="44" alt="Telefon" /></a></p>
 
 <sub>© 2026 Sardorxon Valiyev</sub>
 
