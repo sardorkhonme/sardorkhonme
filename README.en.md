@@ -51,6 +51,6 @@
 
 <p><a href="https://sardorkhon.me/en/"><img src="./assets/ui/btn-site-en.svg" height="44" alt="sardorkhon.me" /></a>&nbsp;<a href="https://t.me/sardorkhon_me"><img src="./assets/ui/btn-telegram-en.svg" height="44" alt="Telegram" /></a>&nbsp;<a href="https://t.me/xullas_uchnuqta"><img src="./assets/ui/btn-telegram_channel-en.svg" height="44" alt="Channel" /></a>&nbsp;<a href="https://www.instagram.com/sardorkhon.me"><img src="./assets/ui/btn-instagram-en.svg" height="44" alt="Instagram" /></a>&nbsp;<a href="mailto:sardorkhonme@gmail.com"><img src="./assets/ui/btn-email-en.svg" height="44" alt="Email" /></a>&nbsp;<a href="https://sardorkhon.me/en/#contact"><img src="./assets/ui/btn-phone-en.svg" height="44" alt="Phone" /></a></p>
 
-<sub>© 2026 Sardorxon Valiyev</sub>
+<sub>© 2027 Sardorxon Valiyev</sub>
 
 </div>
